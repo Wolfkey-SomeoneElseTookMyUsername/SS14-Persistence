@@ -16,6 +16,6 @@ public sealed class AutotailorBoundUserInterface : BoundUserInterface
         base.Open();
 
         _menu = this.CreateWindowCenteredRight<AutotailorMenu>();
-        //_menu.SetEntity(Owner);
+        _menu.SetEntity(Owner);
     }
 }
