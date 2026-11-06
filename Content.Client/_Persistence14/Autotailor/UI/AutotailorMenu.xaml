@@ -21,8 +21,9 @@
                 VerticalExpand="True"
                 HorizontalExpand="True"
                 SeparationOverride="5">
+                <!--
                 <BoxContainer Orientation="Horizontal"
-                    HorizontalExpand="True">
+                              HorizontalExpand="True">
                     <LineEdit
                         Name="SearchBar"
                         PlaceHolder="{Loc 'lathe-menu-search-designs'}"
@@ -32,16 +33,34 @@
                         Name="FilterOption"
                         MinWidth="100"
                         StyleClasses="ButtonSquare"/>
-                </BoxContainer>
+                </BoxContainer> -->
                 <BoxContainer Orientation="Vertical"
-                    MinHeight="225"
+                    MinHeight="200"
                     VerticalExpand="True"
                     HorizontalExpand="True"
                     SizeFlagsStretchRatio="4">
                     <PanelContainer VerticalExpand="True" StyleClasses="PanelDeep">
                         <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
                             <BoxContainer
-                                Name="RecipeList"
+                                Name="ClothingTypeList"
+                                Orientation="Vertical"
+                                HorizontalExpand="True"
+                                VerticalExpand="True"
+                                RectClipContent="True">
+                            </BoxContainer>
+                        </ScrollContainer>
+                    </PanelContainer>
+                </BoxContainer>
+                <Label Margin="8 0 8 0" Text="{Loc 'autotailor-menu-settings-title'}" />
+                <BoxContainer Orientation="Vertical"
+                              MinHeight="200"
+                              VerticalExpand="True"
+                              HorizontalExpand="True"
+                              SizeFlagsStretchRatio="4">
+                    <PanelContainer VerticalExpand="True" StyleClasses="PanelDeep">
+                        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                            <BoxContainer
+                                Name="ClothingTypeSettings"
                                 Orientation="Vertical"
                                 HorizontalExpand="True"
                                 VerticalExpand="True"
