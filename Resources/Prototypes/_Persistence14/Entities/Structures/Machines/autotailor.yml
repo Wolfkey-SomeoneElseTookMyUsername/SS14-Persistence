@@ -4,6 +4,7 @@
   name: autotailor
   description: Write description here
   components:
+  - type: Autotailor
   - type: Appearance
   - type: WiresVisuals
   - type: Fixtures
@@ -38,13 +39,13 @@
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: WiresPanel
-#  - type: ActivatableUI
-#    key: enum.LatheUiKey.Key
-#  - type: ActivatableUIRequiresPower
-#  - type: UserInterface
-#    interfaces:
-#      enum.LatheUiKey.Key:
-#        type: LatheBoundUserInterface
+  - type: ActivatableUI
+    key: enum.AutotailorUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: UserInterface
+    interfaces:
+      enum.AutotailorUiKey.Key:
+        type: AutotailorBoundUserInterface
   - type: Transform
     anchored: true
   - type: Pullable
