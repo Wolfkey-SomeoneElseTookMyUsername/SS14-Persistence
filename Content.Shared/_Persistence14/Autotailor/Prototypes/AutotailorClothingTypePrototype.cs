@@ -45,8 +45,8 @@ public sealed partial class AutotailorClothingTypePrototype : IPrototype, IInher
     [DataField("sprite")]
     public string RsiPath;
 
-    [DataField("completetime")]
-    public TimeSpan CompleteTime = TimeSpan.FromSeconds(5);
+    [DataField("completetime")] // Copied from lathe recipes, I don't know why this is all lowercase. 4 instead of 5 to match the speed of making jumpsuits.
+    public TimeSpan CompleteTime = TimeSpan.FromSeconds(4);
 
     /// <summary>
     ///     The materials required to produce this recipe.
