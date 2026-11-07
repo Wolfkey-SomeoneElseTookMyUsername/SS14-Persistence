@@ -29,5 +29,8 @@ public sealed partial class AutotailorClothingLayerPrototype : IPrototype, IInhe
     public LocId? Name;
 
     [DataField]
+    public string State;
+
+    [DataField]
     public List<AutotailorLayerSpritePrototype> Sprites;
 }

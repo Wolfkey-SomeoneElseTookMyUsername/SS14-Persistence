@@ -42,11 +42,8 @@ public sealed partial class AutotailorClothingTypePrototype : IPrototype, IInher
     [DataField]
     public EntProtoId? Result;
 
-    /// <summary>
-    ///     An entity whose sprite is displayed in the ui in place of the actual recipe result.
-    /// </summary>
-    [DataField]
-    public SpriteSpecifier? Icon;
+    [DataField("sprite")]
+    public string RsiPath;
 
     [DataField("completetime")]
     public TimeSpan CompleteTime = TimeSpan.FromSeconds(5);

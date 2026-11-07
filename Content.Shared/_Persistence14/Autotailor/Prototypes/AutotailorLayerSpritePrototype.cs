@@ -1,5 +1,6 @@
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Persistence14.Autotailor.Prototypes;
 
@@ -34,9 +35,18 @@ public sealed partial class AutotailorLayerSpritePrototype : IPrototype, IInheri
     [DataField]
     public LocId? Description;
 
-    [ViewVariables(VVAccess.ReadWrite), DataField]
-    public string Sprite;
+    /// <summary>
+    ///     An entity whose sprite is displayed in the ui in place of the actual recipe result.
+    /// </summary>
+    [DataField]
+    public SpriteSpecifier? Icon;
+
+    [ViewVariables(VVAccess.ReadWrite), DataField("map")]
+    public HashSet<string>? MapKeys;
 
     [DataField]
     public Color Color = Color.White;
+
+    [DataField]
+    public bool Recolorable = true;
 }
