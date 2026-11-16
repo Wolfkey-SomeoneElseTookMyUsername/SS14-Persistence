@@ -5,6 +5,8 @@
   description: Write description here
   components:
   - type: Autotailor
+    clothingTypes:
+    - TailorRecipeCasual
   - type: Appearance
   - type: WiresVisuals
   - type: Fixtures

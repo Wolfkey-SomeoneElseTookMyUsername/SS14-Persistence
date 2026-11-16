@@ -1,4 +1,4 @@
-using Content.Client.Lathe.UI;
+using Content.Shared._Persistence14.Autotailor;
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
 
@@ -17,5 +17,19 @@ public sealed class AutotailorBoundUserInterface : BoundUserInterface
 
         _menu = this.CreateWindowCenteredRight<AutotailorMenu>();
         _menu.SetEntity(Owner);
+    }
+
+    protected override void UpdateState(BoundUserInterfaceState state)
+    {
+        base.UpdateState(state);
+
+        switch (state)
+        {
+            case AutotailorUpdateState msg:
+                if (_menu != null)
+                    _menu.ClothingTypes = msg.ClothingTypes;
+                _menu?.PopulateRecipes();
+                break;
+        }
     }
 }

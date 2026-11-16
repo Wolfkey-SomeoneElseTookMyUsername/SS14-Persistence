@@ -1,0 +1,6 @@
+- type: autotailorClothingType
+  id: TailorRecipeCasual
+  result: ClothingUniformTailoredCasual
+  sprite: Clothing/Uniforms/procedural.rsi
+  materials:
+    Cloth: 300

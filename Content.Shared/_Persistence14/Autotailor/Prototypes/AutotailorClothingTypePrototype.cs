@@ -56,5 +56,8 @@ public sealed partial class AutotailorClothingTypePrototype : IPrototype, IInher
     public Dictionary<ProtoId<MaterialPrototype>, int> Materials = new();
 
     [DataField]
-    public List<AutotailorClothingLayerPrototype> Layers;
+    public bool ApplyMaterialDiscount = true;
+
+    [DataField]
+    public List<ProtoId<AutotailorClothingLayerPrototype>> Layers;
 }
