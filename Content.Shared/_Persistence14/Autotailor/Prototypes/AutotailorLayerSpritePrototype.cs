@@ -45,7 +45,7 @@ public sealed partial class AutotailorLayerSpritePrototype : IPrototype, IInheri
     public HashSet<string>? MapKeys;
 
     [DataField]
-    public Color Color = Color.White;
+    public Color DefaultColor = Color.White;
 
     [DataField]
     public bool Recolorable = true;

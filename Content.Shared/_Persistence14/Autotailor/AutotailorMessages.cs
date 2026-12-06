@@ -9,14 +9,11 @@ public sealed class AutotailorUpdateState : BoundUserInterfaceState
 {
     public List<ProtoId<AutotailorClothingTypePrototype>> ClothingTypes;
 
-    public AutotailorPrintBatch[] Queue;
-
     public ProtoId<AutotailorClothingTypePrototype>? CurrentlyProducing;
 
-    public AutotailorUpdateState(List<ProtoId<AutotailorClothingTypePrototype>> clothingTypes, AutotailorPrintBatch[] queue, ProtoId<AutotailorClothingTypePrototype>? currentlyProducing = null)
+    public AutotailorUpdateState(List<ProtoId<AutotailorClothingTypePrototype>> clothingTypes, ProtoId<AutotailorClothingTypePrototype>? currentlyProducing = null)
     {
         ClothingTypes = clothingTypes;
-        Queue = queue;
         CurrentlyProducing = currentlyProducing;
     }
 }
@@ -43,33 +40,6 @@ public sealed class AutotailorQueueRecipeMessage : BoundUserInterfaceMessage
         ID = id;
         Quantity = quantity;
     }
-}
-
-/// <summary>
-///     Sent to the server to remove a batch from the queue.
-/// </summary>
-[Serializable, NetSerializable]
-public sealed class AutotailorDeleteRequestMessage(int index) : BoundUserInterfaceMessage
-{
-    public int Index = index;
-}
-
-/// <summary>
-///     Sent to the server to move the position of a batch in the queue.
-/// </summary>
-[Serializable, NetSerializable]
-public sealed class AutotailorMoveRequestMessage(int index, int change) : BoundUserInterfaceMessage
-{
-    public int Index = index;
-    public int Change = change;
-}
-
-/// <summary>
-///     Sent to the server to stop producing the current item.
-/// </summary>
-[Serializable, NetSerializable]
-public sealed class AutotailorAbortFabricationMessage() : BoundUserInterfaceMessage
-{
 }
 
 [NetSerializable, Serializable]

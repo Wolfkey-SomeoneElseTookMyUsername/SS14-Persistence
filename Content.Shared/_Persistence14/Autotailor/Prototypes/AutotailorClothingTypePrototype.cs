@@ -1,5 +1,6 @@
 using Content.Shared.Materials;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
 using Robust.Shared.Utility;
 
@@ -59,5 +60,51 @@ public sealed partial class AutotailorClothingTypePrototype : IPrototype, IInher
     public bool ApplyMaterialDiscount = true;
 
     [DataField]
-    public List<ProtoId<AutotailorClothingLayerPrototype>> Layers;
+    public Dictionary<string, AutotailorClothingLayer> Layers;
+}
+
+[DataDefinition]
+[Serializable, NetSerializable]
+public partial struct AutotailorClothingLayer
+{
+    /// <summary>
+    ///     Name displayed in the autotailor GUI.
+    /// </summary>
+    [DataField]
+    public LocId? Name;
+
+    [DataField]
+    public Dictionary<string, AutotailorClothingSprite> Sprites;
+}
+
+[DataDefinition]
+[Serializable, NetSerializable]
+public partial struct AutotailorClothingSprite
+{
+    /// <summary>
+    ///     Name displayed in the autotailor GUI.
+    /// </summary>
+    [DataField]
+    public LocId? Name;
+
+    /// <summary>
+    ///     Short description displayed in the autotailor GUI.
+    /// </summary>
+    [DataField]
+    public LocId? Description;
+
+    /// <summary>
+    ///     An entity whose sprite is displayed in the ui in place of the actual recipe result.
+    /// </summary>
+    [DataField]
+    public SpriteSpecifier? Icon;
+
+    [ViewVariables(VVAccess.ReadWrite), DataField("map")]
+    public HashSet<string>? MapKeys;
+
+    [DataField]
+    public Color DefaultColor = Color.White;
+
+    [DataField]
+    public bool Recolorable = true;
 }

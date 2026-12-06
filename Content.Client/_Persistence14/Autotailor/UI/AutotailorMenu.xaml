@@ -69,16 +69,6 @@
                         </ScrollContainer>
                     </PanelContainer>
                 </BoxContainer>
-                <BoxContainer Orientation="Horizontal"
-                    HorizontalExpand="True">
-                    <Label Margin="8 0 8 0" Text="{Loc 'lathe-menu-amount'}" />
-                    <LineEdit
-                        Name="AmountLineEdit"
-                        PlaceHolder="0"
-                        Text="1"
-                        HorizontalExpand="True" />
-                    <Label Name="RecipeCount" Margin="8 0 8 0" MinWidth="90" Align="Right" />
-                </BoxContainer>
             </BoxContainer>
         </BoxContainer>
         <BoxContainer MinWidth="5"/>

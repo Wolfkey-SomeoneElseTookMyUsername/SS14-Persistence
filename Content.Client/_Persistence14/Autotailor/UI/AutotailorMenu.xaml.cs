@@ -34,19 +34,6 @@ public sealed partial class AutotailorMenu : FancyWindow
         _spriteSystem = _entityManager.System<SpriteSystem>();
         _tailor = _entityManager.System<AutotailorSystem>();
         _materialStorage = _entityManager.System<MaterialStorageSystem>();
-
-        AmountLineEdit.OnTextChanged += _ =>
-        {
-            if (int.TryParse(AmountLineEdit.Text, out var amount))
-            {
-                // if (amount > LatheSystem.MaxItemsPerRequest)
-                //     AmountLineEdit.Text = LatheSystem.MaxItemsPerRequest.ToString();
-                if (amount < 0)
-                    AmountLineEdit.Text = "0";
-            }
-
-            // PopulateRecipes();
-        };
     }
 
     public void SetEntity(EntityUid uid)
@@ -76,11 +63,6 @@ public sealed partial class AutotailorMenu : FancyWindow
             recipesToShow.Add(proto);
         }
 
-        if (!int.TryParse(AmountLineEdit.Text, out var quantity) || quantity <= 0)
-            quantity = 1;
-
-        RecipeCount.Text = Loc.GetString("lathe-menu-recipe-count", ("count", recipesToShow.Count));
-
         var sortedRecipesToShow = recipesToShow;//.OrderBy(_lathe.GetRecipeName);
 
         // Get the existing list of queue controls
@@ -90,7 +72,7 @@ public sealed partial class AutotailorMenu : FancyWindow
         int idx = 0;
         foreach (var prototype in sortedRecipesToShow)
         {
-            var canProduce = _tailor.CanProduce(Entity, prototype, quantity, component: tailor);
+            var canProduce = _tailor.CanProduce(Entity, prototype, component: tailor);
             var tooltipFunction = () => GenerateTooltipText(prototype);
 
             if (idx >= oldChildCount)
@@ -98,8 +80,6 @@ public sealed partial class AutotailorMenu : FancyWindow
                 var control = new ClothingTypeControl(prototype, tooltipFunction, canProduce, GetClothingTypeDisplayControl(prototype));
                 control.OnButtonPressed += s =>
                 {
-                    if (!int.TryParse(AmountLineEdit.Text, out var amount) || amount <= 0)
-                        amount = 1;
                     //RecipeQueueAction?.Invoke(s, amount);
                 };
                 ClothingTypeList.AddChild(control);

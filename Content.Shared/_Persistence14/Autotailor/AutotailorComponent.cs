@@ -20,26 +20,10 @@ public sealed partial class AutotailorComponent : Component
     public List<ProtoId<AutotailorClothingTypePrototype>> ClothingTypes = new();
 
     /// <summary>
-    /// The autotailor's construction queue.
-    /// </summary>
-    /// <remarks>
-    /// This is a LinkedList to allow for constant time insertion/deletion (vs a List), and more efficient
-    /// moves (vs a Queue).
-    /// </remarks>
-    [DataField]
-    public LinkedList<AutotailorPrintBatch> Queue = new();
-
-    /// <summary>
     /// The sound that plays when the autotailor is producing an item, if any
     /// </summary>
     [DataField]
     public SoundSpecifier? ProducingSound;
-
-    /// <summary>
-    /// The default amount that's displayed in the UI for selecting the print amount.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public int DefaultProductionAmount = 1;
 
     #region Visualizer info
     [DataField]
@@ -59,7 +43,7 @@ public sealed partial class AutotailorComponent : Component
     /// The clothing the autotailor is currently producing
     /// </summary>
     [ViewVariables]
-    public AutotailorPrint CurrentPrint;
+    public AutotailorClothingData ClothingData;
 
     #region MachineUpgrading
     /// <summary>
@@ -94,26 +78,13 @@ public sealed class AutotailorGetTypesEvent : EntityEventArgs
 
 [DataDefinition]
 [Serializable]
-public sealed partial class AutotailorPrintBatch
-{
-    public AutotailorPrint Print;
-    public int ItemsPrinted;
-    public int ItemsRequested;
-
-    public AutotailorPrintBatch(AutotailorPrint print, int itemsPrinted, int itemsRequested)
-    {
-        Print = print;
-        ItemsPrinted = itemsPrinted;
-        ItemsRequested = itemsRequested;
-    }
-}
-
-[DataDefinition]
-[Serializable]
-public partial struct AutotailorPrint
+public partial struct AutotailorClothingData
 {
     public ProtoId<AutotailorClothingTypePrototype> Type;
-    public Dictionary<ProtoId<AutotailorClothingLayerPrototype>, ProtoId<AutotailorLayerSpritePrototype>> Layers = new();
+    /// <summary>
+    /// Layer, (Sprite, Color)
+    /// </summary>
+    public Dictionary<string, (string, Color)> LayerData = new();
 }
 
 [Serializable, NetSerializable]
